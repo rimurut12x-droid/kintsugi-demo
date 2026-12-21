@@ -25,13 +25,16 @@ function wire(id: string, run: (f: FormData) => string) {
   const out = form.querySelector("output")!;
   form.addEventListener("submit", (e) => {
     e.preventDefault();
+    const data = new FormData(form);
     try {
       out.className = "";
-      out.textContent = run(new FormData(form));
+      out.textContent = run(data);
     } catch (err) {
       out.className = "error";
       out.textContent = `${(err as Error).name}: ${(err as Error).message}. Reported.`;
-      Sentry.captureException(err);
+      // What the user typed, so the error can be replayed with the same values.
+      const inputs = { form: id, ...Object.fromEntries([...data].map(([k, v]) => [k, String(v)])) };
+      Sentry.captureException(err, { contexts: { inputs } });
     }
   });
 }
