@@ -5,7 +5,7 @@ function group(n: number): string {
 // 123456 -> "$1,234.56"; -500 -> "-$5.00"
 export function formatAmount(cents: number, symbol = "$"): string {
   const sign = cents < 0 ? "-" : "";
-  const whole = Math.trunc(cents / 100);
+  const whole = Math.trunc(Math.abs(cents) / 100);
   const frac = String(Math.abs(cents) % 100).padStart(2, "0");
   return `${sign}${symbol}${group(whole)}.${frac}`;
 }
