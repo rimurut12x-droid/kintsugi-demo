@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tally: split, schedule, receipt</title>
+    <link rel="stylesheet" href="/src/page.css" />
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>Tally</h1>
+        <p>Three small money helpers. Errors here are reported to Sentry and fixed by <a href="/">Kintsugi</a>.</p>
+      </header>
+
+      <form id="split">
+        <h2>Split a bill</h2>
+        <label>Total <input name="total" value="120.00" inputmode="decimal" /></label>
+        <label>People and shares <input name="people" value="ana:1, bo:2, cy:1" /></label>
+        <label>Whose part? <input name="who" value="cy" /></label>
+        <button>Work it out</button>
+        <output></output>
+      </form>
+
+      <form id="due">
+        <h2>When is it due?</h2>
+        <label>From <input name="from" type="date" /></label>
+        <label>Due <input name="text" value="next friday" /></label>
+        <button>Get the date</button>
+        <output></output>
+      </form>
+
+      <form id="receipt">
+        <h2>Receipt line</h2>
+        <label>Label <input name="label" value="Refund" /></label>
+        <label>Amount <input name="amount" value="-5.00" inputmode="decimal" /></label>
+        <button>Print line</button>
+        <output></output>
+      </form>
+    </main>
+    <script type="module" src="/src/page.ts"></script>
+  </body>
+</html>
