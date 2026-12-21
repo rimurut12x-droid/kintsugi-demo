@@ -13,7 +13,8 @@ export function splitBill(totalCents: number, people: Person[]): Share[] {
 }
 
 export function shareOf(name: string, totalCents: number, people: Person[]): number {
-  const i = people.findIndex((p) => p.name === name);
-  if (i < 0) throw new Error(`No one called ${name}`);
-  return splitBill(totalCents, people)[i].amount;
+  const shares = splitBill(totalCents, people);
+  const s = shares.find((s) => s.name === name);
+  if (!s) throw new Error(`No one called ${name}`);
+  return s.amount;
 }
