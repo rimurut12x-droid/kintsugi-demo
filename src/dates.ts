@@ -1,9 +1,10 @@
 const DAYS = ["sunday", "monday", "tuesday", "wednesday", "thursday", "friday", "saturday"];
 
-const pad = (n: number) => String(n).padStart(2, "0");
-
 function dayAfter(from: Date, days: number): Date {
-  return new Date(`${from.getUTCFullYear()}-${pad(from.getUTCMonth() + 1)}-${pad(from.getUTCDate() + days)}T00:00:00Z`);
+  const d = new Date(from);
+  d.setUTCDate(d.getUTCDate() + days);
+  d.setUTCHours(0, 0, 0, 0);
+  return d;
 }
 
 // Turn "today", "tomorrow", "in 3 days" or "next friday" into a UTC date.
